@@ -1,0 +1,37 @@
+---
+import '../styles/global.css';
+import NavMenu from '../components/sandbox/NavMenu.astro';
+import SiteHeader from '../components/sandbox/SiteHeader.astro';
+
+interface Props {
+  title?: string;
+}
+
+const { title = 'Astro GSAP Library' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <!-- position:fixed layers stay outside #smooth-wrapper -->
+    <SiteHeader />
+    <NavMenu />
+    <main id="smooth-wrapper">
+      <div id="smooth-content">
+        <slot />
+      </div>
+    </main>
+    <script>
+      import { initScrollSmoother } from '@library/scripts/gsap/scroll-smoother';
+      import { initSandboxNav } from '../scripts/sandbox/nav-menu';
+
+      initScrollSmoother();
+      initSandboxNav();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+<div class="nav-menu" id="site-nav-menu" data-nav-menu data-testid="nav-menu" aria-hidden="true">
+  <nav aria-label="Primary">
+    <a href="#services" data-testid="nav-link-services">Services</a>
+  </nav>
+</div>
+
+<style>
+  .nav-menu {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-nav);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+    pointer-events: none;
+    background: rgb(15 21 26 / 0.96);
+  }
+
+  .nav-menu[aria-hidden='false'] {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nav-menu a {
+    color: var(--color-white);
+    font-size: 2rem;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+</style>

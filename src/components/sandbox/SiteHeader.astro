@@ -1,0 +1,54 @@
+<header class="site-header" data-site-header data-testid="site-header">
+  <a href="#hero" class="site-header__logo" data-testid="site-logo">B.TH</a>
+  <div class="nav-toggle">
+    <input
+      type="checkbox"
+      id="nav-toggle-input"
+      data-nav-toggle
+      data-testid="nav-toggle"
+      role="switch"
+      aria-controls="site-nav-menu"
+      aria-checked="false"
+      aria-label="Open menu"
+    />
+    <label for="nav-toggle-input" data-testid="nav-toggle-label">Menu</label>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-header);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: max(var(--header-pt), env(safe-area-inset-top)) var(--header-px) var(--header-pb);
+    background: transparent;
+  }
+
+  .site-header__logo {
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .nav-toggle input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .nav-toggle label {
+    color: var(--color-white);
+    cursor: pointer;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>

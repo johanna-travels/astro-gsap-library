@@ -1,0 +1,61 @@
+:root {
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --font-heading: system-ui, sans-serif;
+  --z-header: 999;
+  --z-nav: 998;
+  --header-pt: 10px;
+  --header-px: 16px;
+  --header-pb: 8px;
+  --touch-target: 48px;
+  --header-height: calc(max(var(--header-pt), env(safe-area-inset-top)) + var(--touch-target) + var(--header-pb));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+body.nav-open {
+  overflow: hidden;
+}
+
+#smooth-wrapper {
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#smooth-content {
+  overflow: visible;
+  will-change: transform;
+}
+
+.landing__section {
+  display: flex;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+}
+
+.sandbox__hero {
+  min-height: 100dvh;
+  background: var(--color-black);
+}
